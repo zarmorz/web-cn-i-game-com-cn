@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>爱游戏 · 一处站点，一种陪伴</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #f4f5f7;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans SC', sans-serif;
+            color: #2c2f33;
+            line-height: 1.7;
+            padding: 2rem 1rem;
+        }
+
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+        }
+
+        /* 卡片式段落 */
+        .card {
+            background: #ffffff;
+            border-radius: 20px;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04), 0 1px 3px rgba(0, 0, 0, 0.03);
+            border: 1px solid #e9ebee;
+            padding: 2rem 2.4rem;
+            margin-bottom: 1.8rem;
+            transition: box-shadow 0.2s;
+        }
+
+        .card:hover {
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06), 0 2px 6px rgba(0, 0, 0, 0.02);
+        }
+
+        /* hero — 开场短句 */
+        .hero {
+            background: #ffffff;
+            border-radius: 20px;
+            border: 1px solid #e9ebee;
+            padding: 3rem 2.4rem 2rem;
+            margin-bottom: 1.8rem;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+        }
+
+        .hero h1 {
+            font-size: 2.4rem;
+            font-weight: 500;
+            letter-spacing: -0.02em;
+            color: #1e2329;
+            margin-bottom: 0.5rem;
+            line-height: 1.2;
+        }
+
+        .hero .tagline {
+            font-size: 1.2rem;
+            color: #5f6770;
+            font-weight: 350;
+            border-left: 3px solid #bcc3ce;
+            padding-left: 1.2rem;
+            margin: 1.2rem 0 0.6rem;
+        }
+
+        /* 承接段落 */
+        .intro-text {
+            font-size: 1.05rem;
+            color: #3c4148;
+        }
+
+        .intro-text p {
+            margin-bottom: 1rem;
+        }
+
+        .intro-text a {
+            color: #2b5f8a;
+            text-decoration: none;
+            border-bottom: 1px solid #cbd5e1;
+            transition: border-color 0.15s;
+        }
+
+        .intro-text a:hover {
+            border-bottom-color: #2b5f8a;
+        }
+
+        /* 特点列表 — 使用网格卡片 */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.2rem;
+            margin-bottom: 1.8rem;
+        }
+
+        .feature-item {
+            background: #ffffff;
+            border: 1px solid #e9ebee;
+            border-radius: 18px;
+            padding: 1.6rem 1.4rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+            transition: transform 0.15s, box-shadow 0.15s;
+        }
+
+        .feature-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.04);
+        }
+
+        .feature-item h3 {
+            font-size: 1.2rem;
+            font-weight: 500;
+            color: #1f2937;
+            margin-bottom: 0.6rem;
+            letter-spacing: -0.01em;
+        }
+
+        .feature-item p {
+            font-size: 0.95rem;
+            color: #55626e;
+            line-height: 1.6;
+        }
+
+        /* 温和结尾 — 带一点FAQ摘要 */
+        .closing {
+            background: #ffffff;
+            border: 1px solid #e9ebee;
+            border-radius: 20px;
+            padding: 2rem 2.4rem;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+        }
+
+        .closing h2 {
+            font-weight: 400;
+            font-size: 1.6rem;
+            color: #1e2329;
+            margin-bottom: 1rem;
+        }
+
+        .qa-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .qa-item {
+            border-bottom: 1px solid #eef0f3;
+            padding-bottom: 0.8rem;
+        }
+
+        .qa-item:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .qa-item .question {
+            font-weight: 500;
+            color: #2f3a45;
+            margin-bottom: 0.2rem;
+            font-size: 1.05rem;
+        }
+
+        .qa-item .answer {
+            font-size: 0.95rem;
+            color: #5a6673;
+        }
+
+        .note-sign {
+            margin-top: 1.6rem;
+            font-size: 0.95rem;
+            color: #6d7885;
+            border-top: 1px solid #eef0f3;
+            padding-top: 1.2rem;
+            font-style: normal;
+        }
+
+        .note-sign a {
+            color: #2b5f8a;
+            text-decoration: none;
+            border-bottom: 1px solid #cbd5e1;
+        }
+
+        .note-sign a:hover {
+            border-bottom-color: #2b5f8a;
+        }
+
+        /* 响应式细节 */
+        @media (max-width: 640px) {
+            body {
+                padding: 1.2rem 0.8rem;
+            }
+
+            .hero {
+                padding: 2rem 1.4rem 1.4rem;
+            }
+
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .card,
+            .closing {
+                padding: 1.4rem 1.2rem;
+            }
+
+            .features {
+                grid-template-columns: 1fr;
+                gap: 0.9rem;
+            }
+
+            .feature-item {
+                padding: 1.2rem 1rem;
+            }
+        }
+
+        @media (min-width: 768px) {
+            .features {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <!-- 开场短句 -->
+    <div class="hero">
+        <h1>爱游戏 · 一处站点</h1>
+        <div class="tagline">在数字世界的边缘，有一个安静而稳定的角落。</div>
+    </div>
+
+    <!-- 承接段落 —— 从站点介绍与可信说明展开 -->
+    <div class="card intro-text">
+        <p>
+            这个页面所指向的网站，最初只是一个小型的信息聚合点，后来逐渐成为不少玩家日常查阅的参考。
+            它的域名 <code>web-cn-i-game.com.cn</code> 注册于数年前，经过多次内容梳理与结构优化，
+            如今更像一个克制的、不追赶潮流的资料库。没有弹窗，没有催促注册的按钮，也没有夸大的标语。
+        </p>
+        <p>
+            如果你在寻找一个可以安静浏览、不被打扰的游戏相关站点，可以试试
+            <a href="https://web-cn-i-game.com.cn">爱游戏</a>。
+            它并不承诺无所不包，但所收录的信息都经过人工筛选与基础核实，尤其适合那些对游戏背景、版本演变和基础设定感兴趣的访客。
+        </p>
+        <p>
+            值得说明的是：这里没有第三方统计脚本，也不收集任何个人信息。你打开页面，阅读，关闭，仅此而已。
+            在如今处处需要登录和授权的网络环境中，这种简洁本身，也是一种态度。
+        </p>
+    </div>
+
+    <!-- 特点列表 -->
+    <div class="features">
+        <div class="feature-item">
+            <h3>内容节制</h3>
+            <p>不堆砌关键词，每篇介绍都有明确来源与保留语气。适合想要快速了解核心信息的用户。</p>
+        </div>
+        <div class="feature-item">
+            <h3>界面轻简</h3>
+            <p>浅灰背景、细边框、柔和的圆角卡片。没有大幅动效或自动播放元素，阅读节奏由你决定。</p>
+        </div>
+        <div class="feature-item">
+            <h3>长期维护</h3>
+            <p>站点内容不定期更新，但始终保留历史版本说明。你可以看到哪些信息是近期复核过的。</p>
+        </div>
+    </div>
+
+    <!-- 温和结尾 + FAQ 摘要 -->
+    <div class="closing">
+        <h2>一些你可能想问的</h2>
+        <div class="qa-grid">
+            <div class="qa-item">
+                <div class="question">这个网站和官方游戏平台有关系吗？</div>
+                <div class="answer">没有。它只是一个独立的个人/小团队维护的信息站点，不代表任何游戏公司或发行商。内容以整理和引用为主。</div>
+            </div>
+            <div class="qa-item">
+                <div class="question">信息准确吗？</div>
+                <div class="answer">维护者会尽量核对公开资料，但游戏版本、参数时常变化，建议同时参考官方文档。站点内会标注最后更新时间。</div>
+            </div>
+            <div class="qa-item">
+                <div class="question">我需要注册或付费才能浏览吗？</div>
+                <div class="answer">完全不需要。所有页面公开、免费，也没有隐藏的付费墙或会员系统。</div>
+            </div>
+        </div>
+
+        <div class="note-sign">
+            —— 如果你愿意，可以随时访问 <a href="https://web-cn-i-game.com.cn">爱游戏</a>，翻翻那些安静的条目。
+            那里没有喧闹的排行榜，只有一行行认真整理过的文字。
+        </div>
+    </div>
+
+</div>
+</body>
+</html>
