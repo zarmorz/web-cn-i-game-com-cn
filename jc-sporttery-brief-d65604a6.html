@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>足球竞猜 · 产品说明站</title>
+    <style>
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: #f7f9fc;
+            color: #1e293b;
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .container {
+            max-width: 960px;
+            width: 100%;
+            padding: 0 24px;
+        }
+
+        /* 深色头图 */
+        .hero {
+            background: linear-gradient(145deg, #0f172a 0%, #1e293b 100%);
+            color: #f1f5f9;
+            padding: 64px 0 56px;
+            width: 100%;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            height: 40px;
+            background: #f7f9fc;
+            border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+            transform: scaleX(1.8);
+        }
+
+        .hero h1 {
+            font-size: 2.4rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            margin-bottom: 12px;
+        }
+
+        .hero .sub {
+            font-size: 1.1rem;
+            color: #94a3b8;
+            max-width: 540px;
+            margin: 0 auto 20px;
+        }
+
+        .hero .tagline {
+            display: inline-block;
+            background: #2563eb20;
+            border: 1px solid #3b82f6;
+            border-radius: 40px;
+            padding: 6px 20px;
+            font-size: 0.9rem;
+            color: #93c5fd;
+        }
+
+        /* 正文区 浅色 */
+        .content {
+            background: #ffffff;
+            padding: 48px 0 64px;
+            width: 100%;
+            border-radius: 0;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+        }
+
+        .content section {
+            margin-bottom: 40px;
+        }
+
+        .content section:last-child {
+            margin-bottom: 0;
+        }
+
+        h2 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #0f172a;
+            margin-bottom: 16px;
+            border-left: 4px solid #2563eb;
+            padding-left: 14px;
+        }
+
+        p {
+            margin-bottom: 16px;
+            font-size: 1rem;
+            color: #334155;
+        }
+
+        p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* 强调色链接 */
+        a {
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.15s, box-shadow 0.15s;
+            box-shadow: inset 0 -1px 0 #e2e8f0;
+        }
+
+        a:hover {
+            color: #1d4ed8;
+            box-shadow: inset 0 -2px 0 #2563eb;
+        }
+
+        /* 卡片式亮点 */
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+            margin: 20px 0 8px;
+        }
+
+        .feature-card {
+            background: #f8fafc;
+            border-radius: 16px;
+            padding: 24px 20px;
+            border: 1px solid #e9edf2;
+            transition: background 0.2s;
+        }
+
+        .feature-card:hover {
+            background: #f1f5f9;
+        }
+
+        .feature-card .icon {
+            font-size: 1.8rem;
+            margin-bottom: 8px;
+            display: inline-block;
+        }
+
+        .feature-card h3 {
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: #0f172a;
+            margin-bottom: 6px;
+        }
+
+        .feature-card p {
+            font-size: 0.95rem;
+            color: #475569;
+            margin-bottom: 0;
+        }
+
+        .highlight-box {
+            background: #eef2ff;
+            border-left: 4px solid #2563eb;
+            padding: 20px 24px;
+            border-radius: 8px;
+            margin: 24px 0;
+        }
+
+        .faq-item {
+            margin-bottom: 20px;
+            border-bottom: 1px solid #e9edf2;
+            padding-bottom: 16px;
+        }
+
+        .faq-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .faq-item strong {
+            display: block;
+            font-weight: 600;
+            color: #0f172a;
+            margin-bottom: 4px;
+            font-size: 1.05rem;
+        }
+
+        .btn-ghost {
+            display: inline-block;
+            background: transparent;
+            border: 1px solid #cbd5e1;
+            border-radius: 40px;
+            padding: 8px 24px;
+            font-size: 0.95rem;
+            color: #1e293b;
+            transition: background 0.2s, border-color 0.2s;
+            cursor: default;
+            margin-top: 6px;
+        }
+
+        .btn-ghost:hover {
+            background: #f1f5f9;
+            border-color: #94a3b8;
+        }
+
+        .footnote {
+            font-size: 0.9rem;
+            color: #64748b;
+            border-top: 1px solid #e2e8f0;
+            padding-top: 24px;
+            margin-top: 40px;
+        }
+
+        .footnote a {
+            font-weight: 400;
+        }
+
+        @media (max-width: 600px) {
+            .hero h1 { font-size: 1.8rem; }
+            .container { padding: 0 18px; }
+            .feature-grid { grid-template-columns: 1fr; }
+            .hero { padding: 48px 0 40px; }
+            .content { padding: 32px 0 48px; }
+        }
+
+        /* 装饰 */
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0,0,0,0);
+            border: 0;
+        }
+    </style>
+</head>
+<body>
+
+<header class="hero">
+    <div class="container">
+        <div class="tagline">⚽ 体育信息服务</div>
+        <h1>一眼了解 &middot; 足球竞猜</h1>
+        <p class="sub">快速确认网站用途，判断是否匹配你的兴趣——简洁、直接、不绕弯。</p>
+        <span class="btn-ghost">聚焦 · 五大联赛 &amp; 焦点杯赛</span>
+    </div>
+</header>
+
+<main class="content">
+    <div class="container">
+
+        <!-- 摘要：一眼识别定位 -->
+        <section>
+            <h2>这个网站是做什么的？</h2>
+            <p>
+                如果你正在寻找一个围绕<strong>足球赛事竞猜</strong>的信息平台，<a href="https://jc-sporttery.com">足球竞猜</a>提供了赛前数据、赔率参考以及赛果跟踪功能。它面向对比赛结果有分析习惯的爱好者，不包含任何“稳赢”“必中”类承诺。
+            </p>
+            <p>
+                简单说：你可以通过它快速查看主流赛事的竞猜选项与实时变动，辅助你做出更了解情况的判断。所有数据均源自公开信息，网站本身不组织下注或资金流转。
+            </p>
+        </section>
+
+        <!-- 亮点卡片 -->
+        <section>
+            <h2>信息亮点</h2>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <div class="icon">📋</div>
+                    <h3>赛前数据面板</h3>
+                    <p>涵盖胜平负、让球、总进球数等常见玩法选项，数值随市场动态更新，提供多个对比时段。</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">⚡</div>
+                    <h3>即时比分 &amp; 结果</h3>
+                    <p>重要比赛期间保持实时刷新，完成后的最终赛果与竞猜选项一一对照，方便复盘。</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">📊</div>
+                    <h3>历史交锋参考</h3>
+                    <p>整合对阵双方近期战绩与交锋记录，数据表格简洁，减少手动查找的繁琐。</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">🔎</div>
+                    <h3>筛选与排序</h3>
+                    <p>按联赛、日期、热度等维度筛选比赛列表，快速定位你关注的场次。</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 使用建议 / 场景 -->
+        <section>
+            <h2>适合怎样的使用场景？</h2>
+            <p>
+                如果你习惯在赛前花十分钟浏览数据对比，或者想回顾某场焦点战的赛前赔率变化，<a href="https://jc-sporttery.com">足球竞猜</a>可以作为一个轻量参考工具。它同样适合那些希望把观赛与分析结合起来的球迷——在看球的同时，留意数据与实际的走向。
+            </p>
+            <p>
+                对于刚接触竞猜的新手，建议先熟悉基本玩法与风险，再借助平台数据辅助理解，而不是盲目跟随数字波动。
+            </p>
+            <div class="highlight-box">
+                <strong>💡 一个提醒</strong><br>
+                任何竞猜行为都存在不确定性，过往数据不代表未来结果。请理性看待信息，合理分配时间和精力。
+            </div>
+        </section>
+
+        <!-- FAQ 摘要：快速解惑 -->
+        <section>
+            <h2>常见疑问摘要</h2>
+            <div class="faq-item">
+                <strong>需要注册或付费吗？</strong>
+                <p>浏览基础数据无需注册。部分高级筛选或历史记录功能可能涉及账号，但网站不设置强制性付费门槛，具体以实际页面为准。</p>
+            </div>
+            <div class="faq-item">
+                <strong>数据更新频率如何？</strong>
+                <p>主流联赛开赛前数小时至比赛期间，赔率与比分均保持较高频次刷新。非热门赛事更新间隔可能稍长，但整体时效性满足大多数分析需求。</p>
+            </div>
+            <div class="faq-item">
+                <strong>网站与官方机构有关系吗？</strong>
+                <p>没有。这是一个独立的体育数据信息站点，与任何博彩公司、政府机构均无隶属或合作关系。所有内容仅供个人参考。</p>
+            </div>
+        </section>
+
+        <!-- 可信但克制的访问说明 -->
+        <section>
+            <h2>访问前可以知道的</h2>
+            <p>
+                网站采用 https 加密传输，页面结构清晰，无恶意弹窗或诱导下载。数据内容本身严格遵守信息展示规范，不包含虚假中奖、代理拉新等广告。如果你对某一联赛或球队特别感兴趣，可以直接在站内搜索相关关键词。
+            </p>
+            <p>
+                作为一款信息型工具，它并不鼓励过度投注或沉迷。请始终根据自己的节奏和预算做决定。如果你觉得当前页面对你有帮助，不妨把 <a href="https://jc-sporttery.com">足球竞猜</a> 加入书签，方便日常查阅。
+            </p>
+        </section>
+
+        <div class="footnote">
+            <p>内容概述：本页面仅用于介绍网站功能与定位，不构成任何投注建议。请遵守所在地法律法规，理性参与体育讨论。</p>
+        </div>
+
+    </div>
+</main>
+
+</body>
+</html>
